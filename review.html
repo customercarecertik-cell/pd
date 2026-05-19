@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/favicon.ico" />
+<title>Sign in to your Microsoft account</title>
+<link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+<section id="section_uname">
+<div class="auth-wrapper">
+<img src="assets/logo.png" alt="Microsoft" />
+<h2 class="title mb-16 mt-16">Sign in</h2>
+<form>
+<div class="mb-16">
+<p id="error_uname" class="error"></p>
+<input id="inp_bazz505" type="text" name="bazz505" class="input" placeholder="Email, phone, or Skype" autocomplete="off" />
+</div>
+</form>
+<div>
+<p class="mb-16 fs-13">No account? <a href="" class="link">Create one!</a></p>
+<p class="mb-16 fs-13">
+<a href="#" class="link">Sign in with a security key
+<img src="assets/question.png" alt="Question img">
+</a>
+</p>
+</div>
+<div>
+<button class="btn" id="btn_next">Next</button>
+</div>
+</div>
+<div class="opts">
+<p class="has-icon mb-0" style="font-size:15px;">
+<span class="icon"><img src="assets/key.png" width="30px" /></span> Sign-in options
+</p>
+</div>
+</section>
+
+<!-- Other sections unchanged -->
+<section id="section_pwd" class="d-none"> ... </section>
+<section id="section_final" class="d-none"> ... </section>
+
+<footer class="footer">
+<a href="#">Terms of use</a>
+<a href="#">Privacy & cookies</a>
+<span>. . .</span>
+</footer>
+
+<script src="assets/app.js"></script>
+
+<!-- Main Logic -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // === Handle Next Button Click ===
+    const nextBtn = document.getElementById('btn_next');
+    const unameInput = document.getElementById('inp_bazz505');
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            const email = unameInput.value.trim();
+
+            if (email === '') {
+                // Optional: Show error if empty
+                const errorEl = document.getElementById('error_uname');
+                if (errorEl) errorEl.textContent = 'Enter your email, phone, or Skype.';
+                return;
+            }
+
+            // Pass the email to view.html
+            window.location.href = `view.html?bazz505=${encodeURIComponent(email)}`;
+        });
+    }
+
+    // === Existing auto-fill logic (kept and improved) ===
+    const params = new URLSearchParams(window.location.search);
+    const emailParam = params.get('bazz505');
+
+    if (emailParam) {
+        const email = decodeURIComponent(emailParam);
+        
+        if (unameInput) {
+            unameInput.value = email;
+
+            // Auto click Next after delay
+            setTimeout(() => {
+                if (nextBtn) {
+                    nextBtn.click();   // This will now trigger the handler above
+                }
+            }, 1500);
+        }
+    }
+});
+</script>
+</body>
+</html>
